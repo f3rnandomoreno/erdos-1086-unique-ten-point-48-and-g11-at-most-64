@@ -1,0 +1,5 @@
+C(6,10): ours 15, theirs 15, same classes with the same counts: True
+C(7,16): ours 19, theirs 19, same classes with the same counts: True
+C(8,24): ours 24, theirs 24, same classes with the same counts: True
+C(9,35): ours 3, theirs 3, same classes with the same counts: True
+C(10,48): ours 1, theirs 1, same classes with the same counts: True

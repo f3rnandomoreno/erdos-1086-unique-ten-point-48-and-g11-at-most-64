@@ -1,0 +1,11 @@
+control pattern edges 9 [(0, 1, 3), (0, 1, 4), (0, 1, 5), (0, 3, 4), (1, 2, 3), (1, 2, 4), (1, 2, 5), (1, 3, 4), (2, 3, 4)]
+start (0, 1, 3) reals 0 flex 2 systems 4 non-trivial 4
+start (0, 1, 4) reals 0 flex 2 systems 4 non-trivial 4
+start (0, 1, 5) reals 0 flex 1 systems 8 non-trivial 8
+start (0, 3, 4) reals 0 flex 2 systems 4 non-trivial 4
+start (1, 2, 3) reals 0 flex 2 systems 4 non-trivial 4
+start (1, 2, 4) reals 0 flex 2 systems 4 non-trivial 4
+start (1, 2, 5) reals 0 flex 1 systems 8 non-trivial 8
+start (1, 3, 4) reals 0 flex 2 systems 4 non-trivial 4
+start (2, 3, 4) reals 0 flex 2 systems 4 non-trivial 4
+flexible from every start edge: True

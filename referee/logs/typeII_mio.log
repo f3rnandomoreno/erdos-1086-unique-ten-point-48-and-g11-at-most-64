@@ -1,0 +1,9 @@
+labelled 5-regular 10-edge: 1044
+classes 7 orbit sum 1044
+class orbit 90 design=False codeg=[1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 4] search: (0, 0)
+class orbit 90 design=False codeg=[0, 1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 3] search: (0, 0)
+class orbit 72 design=False codeg=[1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 3, 3, 3, 3, 3] search: (0, 0)
+class orbit 360 design=False codeg=[1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3] search: (0, 0)
+class orbit 180 design=False codeg=[1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3] search: (0, 0)
+class orbit 240 design=False codeg=[1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3] search: (0, 0)
+class orbit 12 design=True codeg=[2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2] search: flexible from all 10 starts | start (0, 1, 2): flex nodes 1 systems 8 nontrivial 0 | start (0, 1, 3): flex nodes 1 systems 8 nontrivial 0 | start (0, 2, 4): flex nodes 1 systems 8 nontrivial 0

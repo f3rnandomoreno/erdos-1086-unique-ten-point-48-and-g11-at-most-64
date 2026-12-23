@@ -1,0 +1,8 @@
+1. recovery: 68 of 68 classified configurations recovered from their own patterns
+   planted defect (one line per pair): 0 of 68 recovered
+2. two-lines pattern (9 edges): flexible from every start True; non-trivial Groebner bases 4 (must be > 0)
+   design pattern: exact realisations 0, non-trivial Groebner bases 0 (must be 0)
+3. rigidity refusal: refused, a line serves 4 >= need=4 pairs
+4. orbit count: 55620 labelled graphs, sum of 6!/|Aut| over 109 classes = 55620; without the last class = 55500
+5. cross-check on the core patterns: 20718 of 20904 settled by realise_cert (137 hit a non-rigid step, 49 have no certificate ordering); agreement 20718, disagreement 0
+   7-point classes found by realise_cert: 3; same as step 3: True

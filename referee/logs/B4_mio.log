@@ -1,0 +1,9 @@
+core {(-13/2,7/2), (-3,2), (-5/2,3/2), (-1,1), (0,0), (0,1), (1,0)} e 15 deg [6, 7, 7, 7, 6, 6, 6] mult 3 max e of 6-subsets 9
+core {(-9/2,2), (-4,2), (-1,1), (0,0), (0,1), (1/2,0), (1,0)} e 15 deg [6, 7, 7, 6, 6, 6, 7] mult 3 max e of 6-subsets 9
+core {(-3,2), (-5/2,3/2), (-1,1), (0,0), (0,1), (1/2,1/2), (1,0)} e 15 deg [7, 6, 7, 6, 7, 6, 6] mult 3 max e of 6-subsets 9
+pairwise inequivalent: True
+B4a need 8 total 23 bases 3 maxmult 3 -> 6 [23, 24, 23, 23, 25, 24]
+B4b need 11 total 34 bases 6 maxmult 4 -> 2 [35, 34]
+B4c need 14 total 48 bases 2 maxmult 4 -> 0 []
+9reg-core need 9 total 24 bases 3 maxmult 3 -> 3 [24, 25, 24]
+nine-regular among them: [[8, 8, 8, 9, 9, 10, 10, 10], [9, 9, 9, 9, 9, 10, 10, 10], [8, 8, 8, 9, 9, 10, 10, 10]]

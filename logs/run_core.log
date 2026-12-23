@@ -1,0 +1,17 @@
+6-vertex 3-graphs with 9 edges satisfying the 5-point condition: 55620 labelled, 109 classes; orbit sizes add up: True
+labelled 7-vertex patterns: 20904
+   settled by a complete exact search: 20896
+   flexible from every start edge: 8
+   flexible pattern S6 class 84 + link ((0, 4), (0, 5), (1, 3), (1, 5), (2, 4), (3, 4)): from start (0, 1, 2): 0 exact realisations, 3 flexible nodes, non-trivial Groebner bases 0
+   flexible pattern S6 class 84 + link ((0, 4), (0, 5), (1, 5), (2, 3), (2, 4), (3, 5)): from start (0, 1, 2): 0 exact realisations, 3 flexible nodes, non-trivial Groebner bases 0
+   flexible pattern S6 class 108 + link ((0, 1), (0, 5), (2, 3), (2, 4), (2, 5), (3, 4)): from start (0, 1, 2): 0 exact realisations, 1 flexible nodes, non-trivial Groebner bases 0
+   flexible pattern S6 class 108 + link ((0, 1), (1, 5), (2, 3), (2, 4), (3, 4), (3, 5)): from start (0, 1, 2): 0 exact realisations, 1 flexible nodes, non-trivial Groebner bases 0
+   flexible pattern S6 class 108 + link ((0, 3), (0, 4), (1, 2), (1, 5), (2, 3), (2, 5)): from start (0, 1, 2): 0 exact realisations, 1 flexible nodes, non-trivial Groebner bases 0
+   flexible pattern S6 class 108 + link ((0, 3), (0, 5), (1, 2), (1, 4), (2, 3), (3, 5)): from start (0, 1, 2): 0 exact realisations, 1 flexible nodes, non-trivial Groebner bases 0
+   flexible pattern S6 class 108 + link ((0, 3), (0, 5), (1, 4), (2, 4), (2, 5), (3, 5)): from start (0, 1, 2): 0 exact realisations, 1 flexible nodes, non-trivial Groebner bases 0
+   flexible pattern S6 class 108 + link ((0, 4), (1, 2), (1, 5), (2, 5), (3, 4), (3, 5)): from start (0, 1, 2): 0 exact realisations, 1 flexible nodes, non-trivial Groebner bases 0
+non-trivial Groebner bases in total: 0
+realised 7-point classes: 3
+    [(-13/2,7/2), (-3,2), (-5/2,3/2), (-1,1), (0,0), (0,1), (1,0)] e = 15 degrees [6, 6, 6, 6, 7, 7, 7] max over 6-subsets 9 line multiplicity 3
+    [(-9/2,2), (-4,2), (-1,1), (0,0), (0,1), (1/2,0), (1,0)] e = 15 degrees [6, 6, 6, 6, 7, 7, 7] max over 6-subsets 9 line multiplicity 3
+    [(-3,2), (-5/2,3/2), (-1,1), (0,0), (0,1), (1/2,1/2), (1,0)] e = 15 degrees [6, 6, 6, 6, 7, 7, 7] max over 6-subsets 9 line multiplicity 3

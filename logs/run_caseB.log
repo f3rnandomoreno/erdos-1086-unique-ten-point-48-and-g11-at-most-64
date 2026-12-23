@@ -1,0 +1,9 @@
+B1 from C(8,24): 24 start classes -> [need >= 6, total >= 0, line mult. 4] 259 -> [need >= 14, total >= 48, line mult. 5] 1
+B2 from C(7,16): 19 start classes -> [need >= 4, total >= 0, line mult. 3] 430 -> [need >= 5, total >= 0, line mult. 4] 7784 -> [need >= 14, total >= 48, line mult. 6] 1
+B3 from C(6,10), s = 10: 11 start classes -> [need >= 4, total >= 0, line mult. 3] 125 -> [need >= 7, total >= 0, line mult. 4] 260 -> [need >= 7, total >= 0, line mult. 5] 1302 -> [need >= 14, total >= 48, line mult. 6] 1
+B3 from C(6,10), s = 11: 2 start classes -> [need >= 4, total >= 0, line mult. 2] 27 -> [need >= 7, total >= 0, line mult. 4] 70 -> [need >= 7, total >= 0, line mult. 4] 442 -> [need >= 14, total >= 48, line mult. 6] 0
+B3 from C(6,10), s = 12: 2 start classes -> [need >= 3, total >= 0, line mult. 2] 19 -> [need >= 7, total >= 0, line mult. 3] 53 -> [need >= 7, total >= 0, line mult. 4] 346 -> [need >= 14, total >= 48, line mult. 5] 1
+B4 from the core classes: 3 start classes -> [need >= 8, total >= 23, line mult. 3] 6 -> [need >= 11, total >= 34, line mult. 4] 2 -> [need >= 14, total >= 48, line mult. 4] 0
+10-point sets reached: 1
+    48 [(-3,1), (-2,0), (-2,1/2), (-2,1), (-1,0), (-1,1), (0,0), (0,1/2), (0,1), (1,0)] minimum degree 12
+10-point sets with 48 and minimum degree >= 14: 0

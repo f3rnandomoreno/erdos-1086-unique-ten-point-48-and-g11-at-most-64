@@ -1,0 +1,9 @@
+C(4,3) : bases 1 max mult 1 -> classes 2 e-values {3: 1, 4: 1} (T)
+C(5,6) : bases 2 max mult 1 -> classes 4 e-values {6: 3, 7: 1} (T)
+C(6,10) TypeI : bases 4 max mult 2 -> classes 15 e-values {10: 11, 11: 2, 12: 2} (T)
+C(7,16) : bases 15 max mult 3 -> classes 19 e-values {16: 12, 17: 4, 18: 3} (T)
+C(8,24) non-9reg : bases 19 max mult 3 -> classes 24 e-values {24: 18, 25: 4, 26: 1, 28: 1} (T)
+C(9,35) : bases 24 max mult 4 -> classes 3 e-values {35: 1, 36: 2} (T)
+C(10,48) partA : bases 3 max mult 4 -> classes 1 e-values {48: 1} (T)
+C(10,49) : bases 3 max mult 4 -> classes 0 e-values {} (T)
+  10-pt: {(-3,1), (-2,0), (-2,1/2), (-2,1), (-1,0), (-1,1), (0,0), (0,1/2), (0,1), (1,0)} deg [12, 12, 12, 12, 16, 16, 16, 16, 16, 16]

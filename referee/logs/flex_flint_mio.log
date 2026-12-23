@@ -1,0 +1,7 @@
+core flexible class start (0, 1, 2) systems 24 unit ideal (FLINT) 24 limit hit 0 T
+core flexible class start (0, 1, 4) systems 16 unit ideal (FLINT) 9 limit hit 7 T
+core flexible class start (3, 4, 5) systems 8 unit ideal (FLINT) 8 limit hit 0 T
+design 2-(6,3,2) start (0, 1, 2) systems 8 unit ideal (FLINT) 8 limit hit 0 T
+design 2-(6,3,2) start (0, 1, 3) systems 8 unit ideal (FLINT) 8 limit hit 0 T
+control (realisable) start (0, 1, 5) systems 8 unit ideal (FLINT) 0 limit hit 0 T
+control (realisable) start (0, 1, 3) systems 4 unit ideal (FLINT) 0 limit hit 0 T

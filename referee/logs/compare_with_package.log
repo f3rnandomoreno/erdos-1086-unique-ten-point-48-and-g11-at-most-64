@@ -1,0 +1,9 @@
+C(4,3)                   package   2  referee   2  same classes: True
+C(5,6)                   package   4  referee   4  same classes: True
+C(6,10) Type I           package  15  referee  15  same classes: True
+C(7,16)                  package  19  referee  19  same classes: True
+C(8,24) not 9-regular    package  24  referee  24  same classes: True
+C(9,35)                  package   3  referee   3  same classes: True
+C(10,48) part A          package   1  referee   1  same classes: True
+core lemma (7 points)    package   3  referee   3  same classes: True
+ALL EQUAL

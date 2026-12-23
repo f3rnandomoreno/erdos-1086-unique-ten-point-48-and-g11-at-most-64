@@ -1,0 +1,7 @@
+e(Q)= 48 degrees [12, 12, 12, 12, 16, 16, 16, 16, 16, 16] mult 4
+triangles of area 1 in original Q: 48
+need 13 mult 4 #points 0 d values [] 
+need 12 mult 4 #points 2 d values [12] [('-3/2', '1', 12), ('9/2', '1', 12)]
+need 11 mult 4 #points 6 d values [11, 12] [('-3/2', '1', 12), ('9/2', '1', 12)]
+need 10 mult 4 #points 16 d values [10, 11, 12] [('-3/2', '1', 12), ('9/2', '1', 12)]
+T

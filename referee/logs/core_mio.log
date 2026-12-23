@@ -1,0 +1,18 @@
+0 0 0 T
+2000 3 0 T
+4000 3 0 T
+6000 3 0 T
+8000 3 0 T
+10000 3 0 T
+12000 3 0 T
+14000 3 2 T
+16000 3 2 T
+18000 3 2 T
+20000 3 2 T
+patterns 20904 settled 20896 flexible from every start edge 8
+start edges needed histogram {1: 19947, 2: 134, 3: 352, 4: 158, 5: 99, 6: 29, 7: 56, 8: 61, 9: 28, 10: 13, 11: 5, 12: 5, 13: 9}
+realised classes 3
+   {(-9/2,2), (-4,2), (-1,1), (0,0), (0,1), (1/2,0), (1,0)} e 15 from 8 labelled patterns
+   {(-3,2), (-5/2,3/2), (-1,1), (0,0), (0,1), (1/2,1/2), (1,0)} e 15 from 8 labelled patterns
+   {(-13/2,7/2), (-3,2), (-5/2,3/2), (-1,1), (0,0), (0,1), (1,0)} e 15 from 10 labelled patterns
+match claimed 3 classes: True

@@ -1,0 +1,7 @@
+route 1: labelled 20904 iso classes 3536 T
+route 2: deleted vertex degree 9 : 6-vertex 6 -edge labelled 37950 classes 90 patterns 142 T
+route 2: deleted vertex degree 8 : 6-vertex 7 -edge labelled 68760 classes 140 patterns 1963 T
+route 2: deleted vertex degree 7 : 6-vertex 8 -edge labelled 82650 classes 167 patterns 9251 T
+route 2 iso classes 3536 ; same set as route 1: True
+iso classes flexible from every start edge: 1 ; classes with inconsistent results across start edges: 0
+realised 7-point classes: 3 T

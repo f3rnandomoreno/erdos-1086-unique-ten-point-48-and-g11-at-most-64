@@ -1,0 +1,6 @@
+(a) s = 10: 11 bases; needs 5 and 9 against line multiplicities 3 and 4; 8-point sets with >= 24: 17; 9-regular: 0
+(a) s = 11: 2 bases; needs 4 and 9 against line multiplicities 2 and 4; 8-point sets with >= 24: 12; 9-regular: 0
+(a) s = 12: 2 bases; needs 3 and 9 against line multiplicities 2 and 3; 8-point sets with >= 24: 4; 9-regular: 0
+(a) distinct classes over s = 10, 11, 12: 17
+(b) 3 core classes; need 9 against line multiplicity 3; 8-point sets with >= 24: 3; 9-regular: 0
+9-regular 8-point sets with 24 unit triangles: 0

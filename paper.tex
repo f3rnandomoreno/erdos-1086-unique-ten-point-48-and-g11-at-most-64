@@ -1,0 +1,397 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Q}{\mathbb{Q}}
+
+\title{Equal-area triangles (Erd\H{o}s Problem \#1086):\\
+the $48$-triangle configuration of ten points is unique, and $g(11)\le 64$}
+\author{Fernando Moreno Ruiz}
+\date{23 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let $g(n)$ be the largest number of triangles of one positive area spanned by $n$ points in the
+plane. The values $g(5),\dots,g(10)=7,12,18,28,36,48$, the classifications behind them and the
+bounds $60\le g(11)\le 66$ were obtained in the public repository \texttt{armchair-mathematics}
+\cite{AM}, which leaves open whether its $48$-triangle configuration of ten points is the only one.
+We prove that it is: every $10$-point set spanning $48$ triangles of one area is an affine image of
+\[
+Q=\{(i,0),(i,2):i=0,1,2,3\}\cup\{(\tfrac12,1),(\tfrac52,1)\},
+\]
+whose $48$ triangles have area $1$. As a consequence, an $11$-point set containing a copy of $Q$
+spans at most $60$ triangles of that area, and $g(11)\le 64$. The proof is computer-assisted, in
+exact rational arithmetic, with Gr\"obner bases in two places (computed with sympy and confirmed with
+FLINT); it uses no SAT solver. Our programs,
+written independently of~\cite{AM}, also reproduce every classification of~\cite{AM} that we use.
+\end{abstract}
+
+\section{Introduction}
+
+For a finite set $P\subset\R^2$ and $a>0$, let $N(P,a)$ be the number of $3$-subsets of $P$ spanning
+a triangle of area $a$, and let $g(n)=\max\{N(P,a):|P|=n,\ a>0\}$. This is the quantity of the Lean
+statement of Erd\H{o}s Problem~\#1086 in \emph{formal-conjectures}~\cite{FC}. Erd\H{o}s and
+Purdy~\cite{EP71} asked for its order of growth; the best bounds are
+$n^2\log\log n\ll g(n)\ll n^{20/9}$ \cite{EP71,RS}.
+
+\paragraph{Prior work on small $n$.} The repository~\cite{AM} (folder \texttt{results/erdos-1086},
+MIT licence, last commit \texttt{c573ada242bc} of 2 December 2026) determines
+$g(5),\dots,g(10)=7,12,18,28,36,48$ and classifies, up to affine maps, the sets with many triangles
+of one area: $15$ sets of $6$ points with at least $10$, $19$ of $7$ points with at least $16$,
+$24$ of $8$ points with at least $24$, $3$ of $9$ points with at least $35$, and none of $9$ points
+with $37$. Its proof of $g(10)=48$ rests on these lists, on growth enumerations, and on a hypergraph
+lemma settled with a SAT solver and LRAT-checked proofs. It records the gap that we close here: ``Ten-point sets
+with 48 none of whose nine-subsets has 35 triangles are outside this enumeration, so it does not show
+that the stored configuration is the only one with 48.'' Its upper bound $g(11)\le 66$ comes from
+averaging, and its lower bound $g(11)\ge 60$ from a search over lattice boxes. We credit
+$g(5),\dots,g(10)$ and these classifications to~\cite{AM}.
+
+\paragraph{Results.}
+
+\begin{theorem}\label{thm:10}
+Every $10$-point set spanning $48$ triangles of one area is an affine image of the set $Q$ of the
+abstract. Equivalently, $C(10,48)$ (Definition~\ref{def:C}) has exactly one class.
+\end{theorem}
+
+\begin{theorem}\label{thm:11}
+Let $P$ be a set of $11$ points and $a>0$. If some $10$ points of $P$ span $48$ triangles of area $a$,
+then $N(P,a)\le 60$, with equality for $Q\cup\{(\frac92,1)\}$ and $a=1$. Consequently $g(11)\le 64$.
+\end{theorem}
+
+Averaging then gives $g(12)\le\lfloor 64\cdot12/9\rfloor=85$, compared with $88$ from $g(11)\le66$.
+
+\begin{proposition}\label{prop:repro}
+Our programs, which share no code with~\cite{AM}, reproduce the classes listed in~\cite{AM} for
+$C(6,10)$, $C(7,16)$, $C(8,24)$, $C(9,35)$ and the $10$-point extensions with $48$: the same classes
+with the same counts. The two exceptional cases of that chain are handled differently. For Type~II
+sets of $6$ points, \cite{AM} uses Gr\"obner bases over systems with signed areas, cross-checked with
+z3; we use the exact search of Section~\ref{sec:search} for six of the seven classes and one
+Gr\"obner computation for the remaining one. For $9$-regular sets of $8$ points, \cite{AM} uses a SAT
+solver; we use Lemma~\ref{lem:nine}, which needs no SAT solver.
+\end{proposition}
+
+\section{Notation and two lemmas}
+
+An affine map multiplies all areas by the same factor, so we may fix the area. We count triangles of
+\emph{doubled area} $1$, that is, triples $p,q,r$ with $|\det(q-p,r-p)|=1$, and call them \emph{unit
+triangles}. For a finite set $S$ we write $e(S)$ for their number, $d_S(p)$ for the number through
+$p\in S$ (the \emph{degree}), $c_S(p,q)$ for the number through $p$ and $q$ (the \emph{codegree}), and
+$d_S(x)$, for $x\notin S$, for the number of pairs of $S$ that form a unit triangle with $x$. The
+\emph{pattern} of $S$ is the $3$-graph of its unit triangles. For a pair $p,q$ the points $x$ with
+$|\det(q-p,x-p)|=1$ form two lines parallel to $pq$; the \emph{line multiplicity} of $S$ is the
+largest number of pairs of $S$ served by one line in this way.
+
+\begin{definition}\label{def:C}
+$C(n,t)$ is the set of $n$-point sets $S$ with $e(S)\ge t$, up to affine maps of determinant $\pm1$.
+An affine map that takes a set with a unit triangle onto a set whose counted triangles also have
+doubled area $1$ has determinant $\pm1$, so $C(n,g(n))$ lists the extremal configurations up to all
+affine maps.
+\end{definition}
+
+\begin{lemma}[degree]\label{lem:deg}
+If $|S|=n$ then $\sum_{p\in S}d_S(p)=3e(S)$, so some $p$ has $d_S(p)\le\lfloor 3e(S)/n\rfloor$ and
+$e(S\setminus\{p\})\ge e(S)-\lfloor 3e(S)/n\rfloor$.
+\end{lemma}
+
+\begin{lemma}[placement]\label{lem:place}
+Let $B$ be finite and $k\ge2$, and suppose no line serves $k$ pairs of $B$. Then every point $x\notin B$
+with $d_B(x)\ge k$ lies on two distinct non-parallel lines of the family above, so there are finitely
+many such $x$, all with coordinates in the field of $B$, and they are found by intersecting the lines
+pairwise.
+\end{lemma}
+
+\begin{proof}
+The pairs served by $x$ are served by the lines through $x$; one line serves fewer than $k$ of them,
+so at least two distinct lines pass through $x$, and two distinct lines through one point are not
+parallel.
+\end{proof}
+
+Our basic step \emph{extends} a list of classes $B$ by all points $x$ with $d_B(x)\ge k$, where $k$
+exceeds the line multiplicity of every $B$ in the list (the program refuses otherwise), and keeps the
+sets reaching a prescribed total. Canonical forms (the least sorted image over all affine maps sending
+an ordered unit triangle to $(0,0),(1,0),(0,1)$) identify equivalent sets.
+
+\section{The classification chain}\label{sec:chain}
+
+Table~\ref{tab:chain} lists the steps. In each, Lemma~\ref{lem:deg} gives a point whose deletion
+leaves a set of the previous class, and the deleted point has at least the stated number of unit
+triangles with pairs of the rest; this number exceeds the line multiplicity of the previous class.
+
+\begin{table}[ht]\centering
+\begin{tabular}{lcccl}
+\toprule
+class & from & need & mult.\ & result \\
+\midrule
+$C(4,3)$ & a unit triangle & $\ge2$ & $1$ & $2$ classes ($e=3,4$)\\
+$C(5,6)$ & $C(4,3)$ & $\ge 6-4=2$ & $1$ & $4$ ($e=6,6,6,7$)\\
+$C(6,10)$, Type I & $C(5,6)$ & $\ge10-7=3$ & $2$ & $15$\\
+$C(7,16)$ & $C(6,10)$ & $\ge16-12=4$ & $3$ & $19$\\
+$C(8,24)$, not $9$-regular & $C(7,16)$ & $\ge24-18=6$ & $3$ & $24$\\
+$C(9,35)$ & $C(8,24)$ & $\ge35-28=7$ & $4$ & $3$ ($e=35,36,36$)\\
+$C(10,48)$, part A & $C(9,35)$ & $\ge48-36=12$ & $4$ & $1$ (the set $Q$)\\
+$C(10,49)$ & $C(9,35)$ & $\ge49-36=13$ & $4$ & none\\
+\bottomrule
+\end{tabular}
+\caption{The chain. ``Need'': unit triangles of the new point with pairs of the base; ``mult.'':
+largest line multiplicity among the bases. ``Type I'': some $5$-subset has at least $6$. ``Part A'':
+some point has degree at most $13$. For $C(10,49)$ every set has a point of degree
+$\le\lfloor147/10\rfloor=14$.}
+\label{tab:chain}
+\end{table}
+
+Two cases escape the degree lemma.
+
+\paragraph{Type II sets of six points.} If every $5$-subset of a $6$-point set spans at most $5$ unit
+triangles, then (each triangle lies in $3$ of the $6$ five-subsets) $e\le10$, so $e=10$ and the
+pattern is a $5$-regular $3$-graph with $10$ edges. There are $1044$ labelled ones, in $7$
+isomorphism classes. For six of them an exact search (Section~\ref{sec:search}) shows that the pattern
+is not realisable. The seventh is the $2$-$(6,3,2)$ design; it stays flexible, and the algebraic step
+of Section~\ref{sec:search} shows that it is not realisable either. So Type~II sets do not exist.
+
+\paragraph{$9$-regular sets of eight points.} An $8$-point set with $e=24$ escapes only if all
+degrees equal $9$; then every $7$-subset spans exactly $15$. This case is settled in
+Section~\ref{sec:ninereg}, after the core lemma.
+
+With these two cases, the chain proves $g(9)=36$ and $g(10)=48$ (as in~\cite{AM}) and gives
+Proposition~\ref{prop:repro}: \texttt{compare\_prior.py} finds exactly the classes of~\cite{AM}.
+The chain also gives the patterns of $C(5,6)$, which we use below: in the class with $e=7$ the three
+missing triples share a pair, and in each class with $e=6$ some four points span all four of their
+triangles (a parallelogram). We call these the \emph{five-point conditions}.
+
+\section{Exact realisation of a pattern}\label{sec:search}
+
+Given a $3$-graph $H$ on $\{0,\dots,n-1\}$ and an edge $uvw$, we look for all point sets whose pattern
+is exactly $H$. We may place $u,v,w$ at $(0,0),(1,0),(0,1)$. A partial placement is extended as
+follows. For an unplaced vertex $x$, each edge $xpq$ with $p,q$ placed confines $x$ to the union of two
+lines; we intersect these unions exactly. If the intersection is finite, $x$ is \emph{confined}, and
+we branch over its points, keeping a point only if it is new and the unit triangles it forms with
+placed pairs are exactly the edges of $H$ through $x$. If no unplaced vertex is confined, the placement
+is a \emph{flexible node}. A search that ends with no flexible node has found every realisation of $H$
+with $u,v,w$ in standard position, hence every realisation up to affine maps of determinant $\pm1$.
+This is \texttt{realise.py}.
+
+\paragraph{Algebraic step.} For a pattern that leaves flexible nodes from every start edge, we take
+each flexible node, give every unplaced vertex symbolic coordinates (on one of the two lines of its
+first edge with a placed pair, or free), and collect the polynomials $\det^2-1$ of all remaining edges.
+If the reduced Gr\"obner basis over $\Q$ is $\{1\}$ for every choice of lines, there is no complex
+solution, so no realisation (\texttt{algebra.py}, using sympy). Every such unit ideal was also
+obtained with a second engine, FLINT's Buchberger algorithm (Section~\ref{sec:ver}).
+
+\section{The core lemma}\label{sec:core}
+
+\begin{lemma}\label{lem:core}
+Let $S$ be a $7$-point set with $e(S)=15$, $d_S(p)\ge6$ for every $p\in S$, and at most $9$ unit
+triangles in every $6$-subset. Then $S$ is one of three classes:
+\[
+\begin{aligned}
+&\{(-\tfrac{13}2,\tfrac72),(-3,2),(-\tfrac52,\tfrac32),(-1,1),(0,0),(0,1),(1,0)\},\\
+&\{(-\tfrac92,2),(-4,2),(-1,1),(0,0),(0,1),(\tfrac12,0),(1,0)\},\\
+&\{(-3,2),(-\tfrac52,\tfrac32),(-1,1),(0,0),(0,1),(\tfrac12,\tfrac12),(1,0)\}.
+\end{aligned}
+\]
+Each has line multiplicity $3$.
+\end{lemma}
+
+\begin{proof}
+Since $7\cdot7>45$, $S$ has a point $z$ of degree $6$, and $S\setminus\{z\}$ is a $6$-point set with
+exactly $9$ unit triangles whose $5$-subsets satisfy the five-point conditions. There are $55620$ such
+labelled $3$-graphs on six vertices, in $109$ classes (the orbit sizes add up). Relabelling, the
+pattern of $S$ is a class representative on $\{0,\dots,5\}$ plus a vertex $6$ joined to six pairs, with
+all degrees $\ge6$, every $6$-subset at most $9$, and the five-point conditions on $5$-subsets through
+$6$. This gives $20904$ labelled patterns. For $20896$ of them an exact search from some start edge ends
+without flexible nodes. The other $8$ (one isomorphism class) go to the algebraic step: every Gr\"obner
+basis is $\{1\}$. The realisations found are the three sets above.
+\end{proof}
+
+\section{The $9$-regular case of eight points}\label{sec:ninereg}
+
+\begin{lemma}\label{lem:nine}
+No $8$-point set has $24$ unit triangles with every point in exactly $9$ of them.
+\end{lemma}
+
+\begin{proof}
+For such a set $V$ and a pair $u,v$, $e(V\setminus\{u,v\})=24-18+c(u,v)$. If some $c(u,v)\ge4$, then
+$X=V\setminus\{u,v\}$ lies in $C(6,10)$ with $s=e(X)=6+c(u,v)$, $d_X(u)=9-c(u,v)=15-s$ and
+$d_{X\cup\{u\}}(v)=9$. Extending $C(6,10)$ accordingly (needs $5,4,3$ for $s=10,11,12$ against line
+multiplicity at most $3$, then $9$ against at most $4$) gives $17$, $12$ and $4$ sets with at least
+$24$ unit triangles for $s=10,11,12$, which are $17$ distinct classes, none $9$-regular. If all $c(u,v)\le3$, every $7$-subset satisfies Lemma~\ref{lem:core};
+extending its three classes by a point with $9$ unit triangles gives $3$ sets, none $9$-regular.
+\end{proof}
+
+\section{Ten points: proof of Theorem~\ref{thm:10}}\label{sec:ten}
+
+Let $V$ be a $10$-point set with $e(V)=48$. If some point has degree at most $13$, then $V$ is in part A
+of Table~\ref{tab:chain}, so it is $Q$. Assume from now on that every degree is at least $14$ (case B).
+The degrees add up to $144$, so every degree is between $14$ and $144-9\cdot14=18$, and
+\begin{equation}\label{eq:pair}
+e(V\setminus\{u,v\})=48-d(u)-d(v)+c(u,v).
+\end{equation}
+We show that case B is empty. Each sub-case ends with an extension whose last step requires $48$
+unit triangles and a point of degree at least $14$; Table~\ref{tab:B} lists them. The only set they
+reach is $Q$, whose minimum degree is $12$; so no set of case B exists.
+
+\paragraph{B1: some $8$-subset $U$ has $e(U)\ge24$.} Then $U\in C(8,24)$. For the other two points
+$z,w$, $d_U(z)=d(z)-c(z,w)\ge14-8=6$, and $d(w)\ge14$.
+
+From now on every $8$-subset spans at most $23$, so by~\eqref{eq:pair}
+\begin{equation}\label{eq:cod}
+c(u,v)\le d(u)+d(v)-25\qquad\text{and}\qquad d_{V\setminus\{u,v\}}(u)=d(u)-c(u,v)\ge 25-d(v)\ge7 .
+\end{equation}
+
+\paragraph{B2: some $7$-subset $X$ has $e(X)\ge16$.} Let $Y=V\setminus X=\{y_1,y_2,y_3\}$, and let
+$N_3=1$ if $y_1y_2y_3$ is a unit triangle, $0$ otherwise. Counting the unit triangles that meet $Y$ by
+the number of their vertices in $Y$,
+\[
+\textstyle\sum_i d(y_i)=\sum_i d_X(y_i)+2\sum_{i<j}c(y_i,y_j)-3N_3 .
+\]
+If every $d_X(y_i)\le3$, then by~\eqref{eq:cod}
+$\sum_i d(y_i)\le 9+2\bigl(2\sum_i d(y_i)-75\bigr)$, so $\sum_i d(y_i)\ge47$; but the other seven
+points have degree at least $14$, so $\sum_i d(y_i)\le144-98=46$. Hence some $y_i$ has
+$d_X(y_i)\ge4$; the next point has at least $7$ unit triangles with the eight points before it,
+by~\eqref{eq:cod}, and the last at least $14$.
+
+From now on every $7$-subset spans at most $15$.
+
+\paragraph{B3: some $6$-subset $X$ has $s=e(X)\ge10$.} Let $Y=V\setminus X$ ($4$ points). For $y\in Y$
+write $a_y=d_X(y)$; for $y\ne y'$ in $Y$ let $b_{yy'}$ count the unit triangles $xyy'$ with $x\in X$;
+let $C$ be the number of unit triangles inside $Y$ and $C_y$ the number of those through $y$. Then
+$48=s+\sum a_y+\sum b_{yy'}+C$ and $\sum_Y d(y)=\sum a_y+2\sum b_{yy'}+3C\le 144-6\cdot14=60$, hence
+\[
+\textstyle\sum_y a_y\ge 36-2s+C,\qquad a_y\le 15-s ,
+\]
+the second because $X\cup\{y\}$ spans at most $15$. So some $a_y\ge4$ if $s=10$ or $11$, and all
+$a_y=3$ if $s=12$. After adding any $y$, the three remaining points $y'$ satisfy
+\[
+\textstyle\sum_{y'\ne y}d_{X\cup\{y\}}(y')=\sum a_{y'}-a_y+\bigl(d(y)-a_y-C_y\bigr)
+\ge(36-2s+C)-2(15-s)+14-C_y\ge20 ,
+\]
+so one of them has at least $7$. The next point has at least $7$ by~\eqref{eq:cod}, and the last at
+least $14$.
+
+From now on every $6$-subset spans at most $9$.
+
+\paragraph{B4: the rest.} Let $v_{10}$ have degree $14$, so $S_9=V\setminus\{v_{10}\}$ spans $34$.
+By Lemma~\ref{lem:deg} it has a point $v_9$ with $d_{S_9}(v_9)\le11$, and $S_8=S_9\setminus\{v_9\}$ spans
+at least, hence exactly, $23$. Again $S_8$ has a point $v_8$ with $d_{S_8}(v_8)\le8$, and
+$S_7=S_8\setminus\{v_8\}$ spans exactly $15$. Every $6$-subset of $S_7$ spans at most $9$, so every
+point of $S_7$ has degree at least $6$ in $S_7$, and Lemma~\ref{lem:core} applies. Adding back $v_8$,
+$v_9$, $v_{10}$ needs $8$, $11$ and $14$ unit triangles.
+
+\begin{table}[ht]\centering
+\begin{tabular}{lll}
+\toprule
+case & start & steps (need; total) $\to$ number of classes\\
+\midrule
+B1 & $C(8,24)$: 24 & $6\to259$;\ $14$, $48\to1$\\
+B2 & $C(7,16)$: 19 & $4\to430$;\ $5\to7784$;\ $14$, $48\to1$\\
+B3, $s=10$ & 11 classes & $4\to125$;\ $7\to260$;\ $7\to1302$;\ $14$, $48\to1$\\
+B3, $s=11$ & 2 classes & $4\to27$;\ $7\to70$;\ $7\to442$;\ $14$, $48\to0$\\
+B3, $s=12$ & 2 classes & $3\to19$;\ $7\to53$;\ $7\to346$;\ $14$, $48\to1$\\
+B4 & Lemma~\ref{lem:core}: 3 & $8$, $23\to6$;\ $11$, $34\to2$;\ $14$, $48\to0$\\
+\bottomrule
+\end{tabular}
+\caption{Case B. Every need exceeds the line multiplicity of its bases; the program checks this, and
+the largest multiplicities met are $3,4,5,6$ for bases of $6,7,8,9$ points. Where B2 asks for $5$ the
+proof gives $7$. Each nonzero final count is the set $Q$.}
+\label{tab:B}
+\end{table}
+
+\section{Eleven points: proof of Theorem~\ref{thm:11}}
+
+If $P\supset V$ with $|P|=11$ and $V$ spans $48$ triangles of area $a$, then by Theorem~\ref{thm:10}
+we may take $V=Q$ and $a=1$. The eleventh point lies in at most $12$ triangles of area $1$ with pairs
+of $Q$: the program finds no point with $13$ (the line multiplicity of $Q$ is $4$), and $12$ is
+attained at $(\frac92,1)$ and, symmetrically, at $(-\frac32,1)$. So $N(P,a)\le60$. Now let $|P|=11$
+with $N(P,a)=T\ge65$. Each triangle lies in $8$ of the $11$ ten-point subsets, so one of them spans at
+least $\lceil 8T/11\rceil\ge48$, hence exactly $48$, and then $T\le60$, a contradiction. \qed
+
+To go below $64$ one would need $C(10,47)$, which this method does not reach directly: its part A
+starts from $C(9,33)$.
+
+\section{Verification}\label{sec:ver}
+
+All geometry is exact (Python \texttt{fractions}, with an integer copy for the candidate search). The
+script \texttt{run\_checks.sh} re-runs every step and compares its output with \texttt{logs/}; the whole
+run takes a few minutes. The controls (\texttt{run\_controls.py}) are:
+\begin{enumerate}
+\item \emph{Recovery.} The exact search recovers each of the $68$ classified configurations of
+Table~\ref{tab:chain} from its own pattern. With a planted defect (one line instead of two per edge)
+it recovers none.
+\item \emph{Algebraic step.} A realisable pattern that stays flexible from every start edge (three
+points at unit spacing on a line, two at unit spacing on a parallel line, one more on it) gives
+non-trivial Gr\"obner bases; the design of Section~\ref{sec:chain} gives none.
+\item \emph{Rigidity refusal.} In case B3 a need of $4$ at the eighth point is refused, because a line
+serves $4$ pairs.
+\item \emph{Orbit count.} The $109$ six-vertex classes satisfy $\sum 6!/|\mathrm{Aut}|=55620$ with
+automorphisms counted by brute force; without one class the sum drops.
+\item \emph{Independent cross-check of Lemma~\ref{lem:core}.} A second routine
+(\texttt{realise\_cert.py}, separate code) orders the vertices by combinatorial certificates and
+intersects two explicit lines per step. It settles $20718$ of the $20904$ patterns, agrees with the
+main search on each of them, and finds the same three classes. The remaining $186$ patterns, including
+the $8$ flexible ones, rest on \texttt{realise.py} and \texttt{algebra.py} alone.
+\end{enumerate}
+\emph{Second Gr\"obner engine.} The unit ideals for the design (Type~II) and for the eight flexible
+patterns of Lemma~\ref{lem:core}, which form one isomorphism class, were recomputed with FLINT
+(python-flint~0.9, \texttt{fmpz\_mpoly} Buchberger, degree-reverse-lexicographic order), from two start
+edges each: all $8+8$ systems of the design and all $24+8$ systems of the flexible class give the unit
+ideal. (From a third start edge of the flexible class, $9$ of $16$ systems give the unit ideal and $7$
+reach the iteration limit of FLINT's naive algorithm; one start edge is enough.) On the realisable
+control of item~2 both engines give non-trivial bases. This is the referee's script \texttt{flex\_flint\_mio.py}
+(Section~\ref{sec:how}); \texttt{run\_checks.sh} runs it when python-flint is installed and reports it
+as skipped otherwise.
+
+The trust base is: exact arithmetic in Python; Gr\"obner bases for the design (Type~II) and for the
+eight flexible patterns of Lemma~\ref{lem:core}, computed with sympy and confirmed with FLINT; the
+written steps of Sections~\ref{sec:chain} to~\ref{sec:ten}. This is not a formal proof.
+
+\section{How this was produced}\label{sec:how}
+
+This work was produced with AI agents: Claude Opus 5.5 (Anthropic) in Claude Code, coordinating Claude
+subagents. One agent reproduced the classifications of~\cite{AM} with its own code, found the case
+analysis B1--B4 and the core lemma, wrote the programs and this note. A first attempt to settle case B
+with a SAT encoding of growth rules did not finish and is not used.
+
+A second Claude agent refereed the result. It wrote its own code before reading ours (folder
+\texttt{referee/}) and redid: the extension of $Q$ by an eleventh point (at most $12$ new triangles);
+the whole chain from $C(4,3)$ to $C(10,49)$, matching the JSON files of~\cite{AM} class by class; the
+Type~II case; Lemma~\ref{lem:core}, with a second enumeration (deleting a vertex of maximum degree)
+that gives the same $3536$ isomorphism classes of patterns; Lemma~\ref{lem:nine}; the chains B1--B4
+and Table~\ref{tab:B}, number by number; and the counting lemmas, also tested on $3000$ random
+$3$-graphs. It confirmed the unit ideals with sympy (also in a signed formulation) and with FLINT, and
+found no failing step. Its objections (a sympy-only trust base, a miscount of sets in
+Lemma~\ref{lem:nine}, the wording of Proposition~\ref{prop:repro}) are corrected in this version.
+\texttt{run\_checks.sh} re-runs its programs and compares its classes with ours.
+
+
+The human author chose to publish the result and did not verify it by hand. The programs and logs
+accompany this note.
+
+\begin{thebibliography}{9}
+\bibitem{AM} \texttt{incrediblecrab/armchair-mathematics}, folder \texttt{results/erdos-1086}
+(notes, programs and \texttt{results/*.json}), \url{https://github.com/incrediblecrab/armchair-mathematics},
+commit \texttt{c573ada242bc}, 2 December 2026; MIT licence.
+\bibitem{EP71} P.~Erd\H{o}s and G.~Purdy, Some extremal problems in geometry,
+\emph{J. Combin. Theory} \textbf{10} (1971), 246--252.
+\bibitem{FC} Google DeepMind, \emph{formal-conjectures}, file
+\texttt{FormalConjectures/ErdosProblems/1086.lean},
+\url{https://github.com/google-deepmind/formal-conjectures} (commit \texttt{44bd286}).
+\bibitem{RS} O.~E.~Raz and M.~Sharir, The number of unit-area triangles in the plane: theme and
+variations, \emph{Combinatorica} \textbf{37} (2017), 1221--1240; arXiv:1501.00379.
+\end{thebibliography}
+
+\end{document}

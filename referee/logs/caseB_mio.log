@@ -1,0 +1,38 @@
+B1
+   B1a need 6 total None : bases 24 maxmult 4 -> 259 (T)
+   B1b need 14 total 48 : bases 259 maxmult 5 -> 1 (T)
+   B1 final: [('Q', 12)]
+B3 s=10
+   start classes 11
+   B3a need 4 total None : bases 11 maxmult 3 -> 125 (T)
+   B3b need 7 total None : bases 125 maxmult 4 -> 260 (T)
+   B3c need 7 total None : bases 260 maxmult 5 -> 1302 (T)
+   B3d need 14 total 48 : bases 1302 maxmult 6 -> 1 (T)
+   B3 s=10 final: [('Q', 12)]
+B3 s=11
+   start classes 2
+   B3a need 4 total None : bases 2 maxmult 2 -> 27 (T)
+   B3b need 7 total None : bases 27 maxmult 4 -> 70 (T)
+   B3c need 7 total None : bases 70 maxmult 4 -> 442 (T)
+   B3d need 14 total 48 : bases 442 maxmult 6 -> 0 (T)
+   B3 s=11 final: []
+B3 s=12
+   start classes 2
+   B3a need 3 total None : bases 2 maxmult 2 -> 19 (T)
+   B3b need 7 total None : bases 19 maxmult 3 -> 53 (T)
+   B3c need 7 total None : bases 53 maxmult 4 -> 346 (T)
+   B3d need 14 total 48 : bases 346 maxmult 5 -> 1 (T)
+   B3 s=12 final: [('Q', 12)]
+9-regular lemma, case c(u,v)>=4
+   9reg s=10 a need 5 total None : bases 11 maxmult 3 -> 47 (T)
+   9reg s=10 b need 9 total 24 : bases 47 maxmult 4 -> 17 (T)
+   9reg s=11 a need 4 total None : bases 2 maxmult 2 -> 27 (T)
+   9reg s=11 b need 9 total 24 : bases 27 maxmult 4 -> 12 (T)
+   9reg s=12 a need 3 total None : bases 2 maxmult 2 -> 19 (T)
+   9reg s=12 b need 9 total 24 : bases 19 maxmult 3 -> 4 (T)
+   total sets 17 nine-regular among them 0 e-values [24, 25, 26, 28]
+B2
+   B2a need 4 total None : bases 19 maxmult 3 -> 430 (T)
+   B2b need 5 total None : bases 430 maxmult 4 -> 7784 (T)
+   B2c need 14 total 48 : bases 7784 maxmult 6 -> 1 (T)
+   B2 final: [('Q', 12)]

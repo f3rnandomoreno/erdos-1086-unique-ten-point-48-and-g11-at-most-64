@@ -1,0 +1,25 @@
+C(4,3): 2 classes; e-distribution {3: 1, 4: 1}; bases 1, largest line multiplicity in the bases 1, candidate points 6
+C(5,6): 4 classes; e-distribution {6: 3, 7: 1}; bases 2, largest line multiplicity in the bases 1, candidate points 33
+C(6,10) Type I: 15 classes; e-distribution {10: 11, 11: 2, 12: 2}; bases 4, largest line multiplicity in the bases 2, candidate points 43
+C(7,16): 19 classes; e-distribution {16: 12, 17: 4, 18: 3}; bases 15, largest line multiplicity in the bases 3, candidate points 97
+C(8,24) with a point of degree <= 8: 24 classes; e-distribution {24: 18, 25: 4, 26: 1, 28: 1}; bases 19, largest line multiplicity in the bases 3, candidate points 96
+   of these, 9-regular: 0
+C(9,35): 3 classes; e-distribution {35: 1, 36: 2}; bases 24, largest line multiplicity in the bases 4, candidate points 27
+   of these with >= 37: 0
+C(10,48) part A (a point of degree <= 13): 1 classes; e-distribution {48: 1}; bases 3, largest line multiplicity in the bases 4, candidate points 1
+C(10,49): 0 classes; e-distribution {}; bases 3, largest line multiplicity in the bases 4, candidate points 0
+    48 [(-3,1), (-2,0), (-2,1/2), (-2,1), (-1,0), (-1,1), (0,0), (0,1/2), (0,1), (1,0)] degrees [12, 12, 12, 12, 16, 16, 16, 16, 16, 16]
+line multiplicities of the classes:
+   C(4,3): {1: 2}
+   C(5,6): {1: 1, 2: 3}
+   C(6,10): {1: 1, 2: 11, 3: 3}
+   C(7,16): {2: 8, 3: 11}
+   C(8,24): {2: 2, 3: 15, 4: 7}
+   C(9,35): {4: 3}
+   C(10,48): {4: 1}
+5-point patterns of C(5,6) (missing triples):
+    6 [(-4,2), (-1,1), (0,0), (0,1), (1,0)] missing [(0, 1, 2), (0, 2, 3), (0, 2, 4), (0, 3, 4)]
+    6 [(-3,2), (-1,1), (0,0), (0,1), (1,0)] missing [(0, 1, 4), (0, 2, 3), (0, 2, 4), (0, 3, 4)]
+    7 [(-2,1), (-1,1), (0,0), (0,1), (1,0)] missing [(0, 1, 3), (0, 2, 3), (0, 3, 4)]
+    6 [(-1,1/2), (-1,1), (0,0), (0,1), (1,0)] missing [(0, 1, 2), (0, 1, 3), (0, 2, 4), (0, 3, 4)]
+the 5-point condition (common.five_ok) holds for every C(5,6) pattern: True

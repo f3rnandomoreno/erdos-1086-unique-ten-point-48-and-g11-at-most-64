@@ -1,0 +1,5 @@
+identities OK on 3000 random 3-graphs
+B3 s=10: sum a >= 16, each a <= 5
+B3 s=11: sum a >= 14, each a <= 4
+B3 s=12: sum a >= 12, each a <= 3
+g11: 8*65 = 520 > 11*47 = 517 ; 8*64 = 512

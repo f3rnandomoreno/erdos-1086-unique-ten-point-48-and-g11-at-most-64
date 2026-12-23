@@ -1,0 +1,9 @@
+5-regular 3-graphs with 10 edges on 6 vertices: 1044 labelled, 7 classes; orbit sizes add up: True
+  ((0, 1, 2), (0, 1, 3), (0, 1, 4), (0, 1, 5), (0, 2, 3), (1, 4, 5), (2, 3, 4), (2, 3, 5), (2, 4, 5), (3, 4, 5)): complete exact search from start edge (0, 1, 2): 0 realisations
+  ((0, 1, 2), (0, 1, 3), (0, 1, 4), (0, 2, 3), (0, 2, 4), (1, 3, 5), (1, 4, 5), (2, 3, 5), (2, 4, 5), (3, 4, 5)): complete exact search from start edge (0, 1, 2): 0 realisations
+  ((0, 1, 2), (0, 1, 3), (0, 1, 4), (0, 2, 3), (0, 2, 5), (1, 3, 4), (1, 4, 5), (2, 3, 5), (2, 4, 5), (3, 4, 5)): complete exact search from start edge (0, 1, 2): 0 realisations
+  ((0, 1, 2), (0, 1, 3), (0, 1, 4), (0, 2, 3), (0, 2, 5), (1, 3, 5), (1, 4, 5), (2, 3, 4), (2, 4, 5), (3, 4, 5)): complete exact search from start edge (0, 1, 2): 0 realisations
+  ((0, 1, 2), (0, 1, 3), (0, 1, 4), (0, 2, 3), (0, 4, 5), (1, 2, 5), (1, 3, 5), (2, 3, 4), (2, 4, 5), (3, 4, 5)): complete exact search from start edge (0, 1, 2): 0 realisations
+  ((0, 1, 2), (0, 1, 3), (0, 1, 4), (0, 2, 3), (0, 4, 5), (1, 2, 5), (1, 4, 5), (2, 3, 4), (2, 3, 5), (3, 4, 5)): complete exact search from start edge (0, 1, 2): 0 realisations
+  ((0, 1, 2), (0, 1, 3), (0, 2, 4), (0, 3, 5), (0, 4, 5), (1, 2, 5), (1, 3, 4), (1, 4, 5), (2, 3, 4), (2, 3, 5)): flexible from every start edge; from (0, 1, 2): 0 exact realisations, 1 flexible nodes, non-trivial Groebner bases: 0
+Type II realisations: 0

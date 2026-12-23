@@ -1,0 +1,8 @@
+no point lies in >= 17 unit triangles with pairs of the C(10,48) configuration (line multiplicity 4)
+no point lies in >= 16 unit triangles with pairs of the C(10,48) configuration (line multiplicity 4)
+no point lies in >= 15 unit triangles with pairs of the C(10,48) configuration (line multiplicity 4)
+no point lies in >= 14 unit triangles with pairs of the C(10,48) configuration (line multiplicity 4)
+no point lies in >= 13 unit triangles with pairs of the C(10,48) configuration (line multiplicity 4)
+largest: 12 unit triangles, attained by 1 class(es) of 11 points:
+    60 [(-9/2,2), (-4,2), (-7/2,2), (-3,2), (-2,1), (-1,1), (0,0), (0,1), (1/2,0), (1,0), (3/2,0)]
+hence every 11-point set containing a 48-triangle 10-subset spans at most 60 and g(11) <= 64
